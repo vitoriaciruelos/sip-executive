@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIP — SmartLy Integration Program</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<style>
+:root {
+  --blue: #5bb1c8;
+  --blue-dark: #2d7f95;
+  --blue-light: #e8f6fa;
+  --blue-glow: rgba(91,177,200,.15);
+  --gray-dark: #585856;
+  --bg: #0a0a09;
+  --bg-card: #131312;
+  --bg-card2: #1a1a18;
+  --border: rgba(255,255,255,.06);
+  --border-blue: rgba(91,177,200,.2);
+  --text: #f0efed;
+  --text-2: #888682;
+  --text-3: #444240;
+  --green: #3dba82;
+  --orange: #e07b2a;
+  --red: #d94f3d;
+  --purple: #8b5cf6;
+  --radius: 20px;
+  --radius-sm: 12px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border-blue); border-radius: 99px; }
+
+/* NAV */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 48px;
+  background: rgba(10,10,9,.85);
+  backdrop-filter: blur(24px);
+  border-bottom: 1px solid var(--border);
+  transition: all .3s;
+}
+
+.nav-logo {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: .1em;
+  color: var(--blue);
+  text-transform: uppercase;
+}
+.nav-logo span { color: var(--text-3); font-weight: 400; }
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+  list-style: none;
+}
+.nav-links a {
+  font-size: 12px;
+  color: var(--text-2);
+  text-decoration: none;
+  letter-spacing: .04em;
+  transition: color .2s;
+  text-transform: uppercase;
+}
+.nav-links a:hover { color: var(--blue); }
+
+.nav-tag {
+  font-size: 10px;
+  padding: 5px 14px;
+  border-radius: 99px;
+  border: 1px solid var(--border-blue);
+  color: var(--blue);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+/* HERO — FULLSCREEN */
+.hero {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Animated grid background */
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(91,177,200,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(91,177,200,.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+  animation: gridMove 20s linear infinite;
+}
+
+@keyframes gridMove {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(60px); }
+}
+
+.hero-glow-center {
+  position: absolute;
+  width: 800px;
+  height: 800px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(91,177,200,.08) 0%, transparent 65%);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  animation: glowPulse 4s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+  0%, 100% { opacity: .6; transform: translate(-50%, -50%) scale(1); }
+  50% { opacity: 1; transform: translate(-50%, -50%) scale(1.05); }
+}
+
+.hero-content { position: relative; z-index: 1; padding: 0 24px; }
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--blue);
+  border: 1px solid var(--border-blue);
+  padding: 7px 18px;
+  border-radius: 99px;
+  margin-bottom: 40px;
+  animation: fadeUp .8s ease both;
+}
+
+.live-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--blue);
+  animation: livePulse 1.5s ease-in-out infinite;
+}
+
+@keyframes livePulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(91,177,200,.4); }
+  70% { box-shadow: 0 0 0 6px rgba(91,177,200,0); }
+}
+
+.hero h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(52px, 9vw, 110px);
+  font-weight: 800;
+  line-height: .9;
+  letter-spacing: -.04em;
+  margin-bottom: 28px;
+  animation: fadeUp .8s .1s ease both;
+}
+
+.hero h1 .line-blue { color: var(--blue); display: block; }
+.hero h1 .line-dim { color: var(--text-3); display: block; }
+
+.hero-desc {
+  font-size: 17px;
+  color: var(--text-2);
+  max-width: 520px;
+  margin: 0 auto 56px;
+  font-weight: 300;
+  line-height: 1.75;
+  animation: fadeUp .8s .2s ease both;
+}
+
+.hero-kpis {
+  display: flex;
+  gap: 0;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  animation: fadeUp .8s .3s ease both;
+  max-width: 700px;
+  margin: 0 auto 56px;
+}
+
+.hero-kpi {
+  flex: 1;
+  padding: 24px 28px;
+  border-right: 1px solid var(--border);
+  text-align: center;
+  background: var(--bg-card);
+  transition: background .2s;
+}
+.hero-kpi:last-child { border-right: none; }
+.hero-kpi:hover { background: var(--bg-card2); }
+
+.kpi-val {
+  font-family: 'Syne', sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--blue);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.kpi-label { font-size: 11px; color: var(--text-3); text-transform: uppercase; letter-spacing: .06em; }
+
+.hero-scroll-hint {
+  position: absolute;
+  bottom: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  animation: fadeUp .8s .5s ease both;
+}
+
+.scroll-mouse {
+  width: 24px; height: 38px;
+  border: 1.5px solid var(--text-3);
+  border-radius: 12px;
+  position: relative;
+}
+.scroll-mouse::after {
+  content: '';
+  position: absolute;
+  top: 6px; left: 50%;
+  transform: translateX(-50%);
+  width: 3px; height: 6px;
+  background: var(--blue);
+  border-radius: 99px;
+  animation: scrollWheel 1.5s ease-in-out infinite;
+}
+@keyframes scrollWheel {
+  0% { top: 6px; opacity: 1; }
+  100% { top: 20px; opacity: 0; }
+}
+
+.scroll-text { font-size: 10px; color: var(--text-3); letter-spacing: .1em; text-transform: uppercase; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* SECTION BASE */
+.section {
+  padding: 100px 64px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.sec-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 10px;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 20px;
+}
+.sec-label::before {
+  content: '';
+  width: 24px; height: 1px;
+  background: var(--blue);
+}
+
+.sec-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(36px, 4vw, 56px);
+  font-weight: 800;
+  letter-spacing: -.03em;
+  line-height: 1.0;
+  margin-bottom: 16px;
+}
+.sec-title em { font-style: normal; color: var(--blue); }
+
+.sec-sub {
+  font-size: 16px;
+  color: var(--text-2);
+  max-width: 520px;
+  line-height: 1.75;
+  margin-bottom: 64px;
+  font-weight: 300;
+}
+
+/* FULL DIVIDER */
+.full-divider {
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--border), transparent);
+  margin: 0 64px;
+}
+
+/* MERCADO */
+.market-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.chart-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 32px;
+  position: relative;
+  overflow: hidden;
+}
+
+.chart-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(to right, var(--blue), transparent);
+}
+
+.chart-card-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 4px;
+  color: var(--text);
+}
+.chart-card-sub { font-size: 12px; color: var(--text-3); margin-bottom: 24px; }
+
+.chart-wrapper { position: relative; height: 200px; }
+
+.stat-trio {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.stat-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 24px;
+  text-align: center;
+  transition: all .2s;
+}
+.stat-box:hover { border-color: var(--border-blue); transform: translateY(-3px); }
+
+.stat-val {
+  font-family: 'Syne', sans-serif;
+  font-size: 36px;
+  font-weight: 800;
+  color: var(--blue);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.stat-label { font-size: 12px; color: var(--text-2); line-height: 1.4; }
+.stat-source { font-size: 10px; color: var(--text-3); margin-top: 8px; }
+
+/* PROGRESSO */
+.prog-header-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 48px;
+}
+
+.prog-header-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 24px;
+}
+
+.prog-big-val {
+  font-family: 'Syne', sans-serif;
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.prog-big-label { font-size: 11px; color: var(--text-3); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 16px; }
+
+.mini-bar { height: 3px; background: var(--border); border-radius: 99px; overflow: hidden; }
+.mini-fill { height: 100%; border-radius: 99px; transition: width 1.5s ease; }
+
+/* TIMELINE */
+.timeline {
+  position: relative;
+  padding-left: 56px;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 20px; top: 8px; bottom: 8px;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--blue) 20%, var(--border) 100%);
+}
+
+.tl-item {
+  position: relative;
+  margin-bottom: 8px;
+  opacity: 0;
+  transform: translateX(-20px);
+  transition: all .4s ease;
+}
+.tl-item.visible { opacity: 1; transform: translateX(0); }
+
+.tl-dot {
+  position: absolute;
+  left: -44px;
+  top: 16px;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Syne', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid;
+}
+
+.tl-done { background: rgba(61,186,130,.1); color: var(--green); border-color: rgba(61,186,130,.3); }
+.tl-active { background: rgba(91,177,200,.1); color: var(--blue); border-color: var(--border-blue); }
+.tl-pending { background: var(--bg-card); color: var(--text-3); border-color: var(--border); }
+.tl-critical { background: rgba(224,123,42,.08); color: var(--orange); border-color: rgba(224,123,42,.3); }
+
+.tl-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 18px 22px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  transition: all .2s;
+  cursor: default;
+}
+.tl-card:hover { border-color: var(--border-blue); background: var(--bg-card2); }
+
+.tl-info { flex: 1; }
+.tl-name { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 2px; font-family: 'Syne', sans-serif; }
+.tl-desc { font-size: 12px; color: var(--text-3); }
+
+.tl-right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+
+.badge {
+  font-size: 10px;
+  padding: 3px 10px;
+  border-radius: 99px;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.b-done { background: rgba(61,186,130,.1); color: var(--green); }
+.b-active { background: rgba(91,177,200,.1); color: var(--blue); }
+.b-pending { background: var(--bg-card2); color: var(--text-3); border: 1px solid var(--border); }
+.b-critical { background: rgba(224,123,42,.08); color: var(--orange); }
+
+.tl-count { font-size: 11px; color: var(--text-3); font-family: monospace; }
+
+/* METAS */
+.metas-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.meta-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 32px;
+  position: relative;
+  overflow: hidden;
+}
+.meta-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(to right, var(--purple), var(--blue));
+}
+
+.meta-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.meta-sub { font-size: 12px; color: var(--text-3); margin-bottom: 28px; }
+
+.funil-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.funil-bar-wrap {
+  flex: 1;
+  height: 28px;
+  background: var(--bg-card2);
+  border-radius: 6px;
+  overflow: hidden;
+  position: relative;
+}
+
+.funil-bar {
+  height: 100%;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #fff;
+  transition: width 1.5s ease;
+  white-space: nowrap;
+  font-family: 'Syne', sans-serif;
+}
+
+.funil-label { font-size: 12px; color: var(--text-2); width: 140px; flex-shrink: 0; }
+.funil-val { font-size: 12px; color: var(--text-3); width: 40px; text-align: right; flex-shrink: 0; }
+
+.projecao-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+.projecao-row:last-child { border-bottom: none; }
+
+.proj-periodo { font-size: 13px; color: var(--text-2); }
+.proj-val { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 700; color: var(--blue); }
+.proj-meta { font-size: 11px; color: var(--text-3); text-align: right; }
+
+/* CHART FULL */
+.chart-full {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 32px;
+  margin-bottom: 24px;
+  position: relative;
+  overflow: hidden;
+}
+.chart-full::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(to right, var(--blue), var(--purple), transparent);
+}
+.chart-full-title { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+.chart-full-sub { font-size: 12px; color: var(--text-3); margin-bottom: 24px; }
+.chart-full-wrap { position: relative; height: 240px; }
+
+/* COMENTARIOS */
+.comments-wrap {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 40px;
+}
+
+.comment-form-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+
+.fi, .ft, .fs {
+  width: 100%;
+  padding: 12px 16px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text);
+  outline: none;
+  transition: border-color .2s;
+}
+.fi:focus, .ft:focus, .fs:focus { border-color: var(--blue); }
+.fi::placeholder, .ft::placeholder { color: var(--text-3); }
+.ft { resize: vertical; min-height: 96px; margin-bottom: 12px; display: block; }
+.fs { margin-bottom: 12px; cursor: pointer; }
+.fs option { background: var(--bg-card); }
+
+.btn-send {
+  padding: 12px 32px;
+  background: var(--blue);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 500;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  transition: all .2s;
+  letter-spacing: .02em;
+}
+.btn-send:hover { background: var(--blue-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(91,177,200,.2); }
+
+.comments-div { height: 1px; background: var(--border); margin: 36px 0; }
+
+.comment-list { display: flex; flex-direction: column; gap: 20px; }
+
+.c-item { display: flex; gap: 14px; animation: fadeUp .3s ease; }
+
+.c-avatar {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700; color: #fff; flex-shrink: 0;
+  font-family: 'Syne', sans-serif;
+}
+
+.c-body { flex: 1; }
+.c-header { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; flex-wrap: wrap; }
+.c-name { font-size: 14px; font-weight: 500; }
+.c-step {
+  font-size: 10px; padding: 2px 9px; border-radius: 99px;
+  background: var(--blue-glow); color: var(--blue);
+  border: 1px solid var(--border-blue);
+}
+.c-time { font-size: 11px; color: var(--text-3); margin-left: auto; }
+.c-text { font-size: 14px; color: var(--text-2); line-height: 1.65; }
+
+/* FOOTER */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 36px 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.f-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 14px; letter-spacing: .1em; color: var(--blue); text-transform: uppercase; }
+.f-text { font-size: 12px; color: var(--text-3); }
+
+@media (max-width: 768px) {
+  nav { padding: 14px 20px; }
+  .nav-links { display: none; }
+  .section { padding: 64px 20px; }
+  .hero h1 { font-size: 48px; }
+  .hero-kpis { flex-direction: column; border-radius: var(--radius-sm); }
+  .hero-kpi { border-right: none; border-bottom: 1px solid var(--border); }
+  .market-grid, .metas-grid { grid-template-columns: 1fr; }
+  .prog-header-grid { grid-template-columns: repeat(2, 1fr); }
+  .stat-trio { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .full-divider { margin: 0 20px; }
+  footer { flex-direction: column; gap: 8px; padding: 24px 20px; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">SMARTLY <span>/ SIP</span></div>
+  <ul class="nav-links">
+    <li><a href="#mercado">Mercado</a></li>
+    <li><a href="#progresso">Progresso</a></li>
+    <li><a href="#metas">Metas</a></li>
+    <li><a href="#comentarios">Feedback</a></li>
+  </ul>
+  <div class="nav-tag">Confidencial · Mai 2026</div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow-center"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow"><div class="live-dot"></div> SmartLy Integration Program — Em estruturação</div>
+    <h1>
+      <span class="line-dim">Uma nova era</span>
+      <span class="line-blue">de automação</span>
+      <span class="line-dim">começa aqui.</span>
+    </h1>
+    <p class="hero-desc">Estruturação do canal de integradores SmartLy — o programa que vai levar nossa tecnologia a cada canto do Brasil e além.</p>
+    <div class="hero-kpis">
+      <div class="hero-kpi">
+        <div class="kpi-val" id="kpi1">0</div>
+        <div class="kpi-label">Mercado BR 2024</div>
+      </div>
+      <div class="hero-kpi">
+        <div class="kpi-val" id="kpi2">0%</div>
+        <div class="kpi-label">Mercado inexplorado</div>
+      </div>
+      <div class="hero-kpi">
+        <div class="kpi-val" id="kpi3">0</div>
+        <div class="kpi-label">Steps do programa</div>
+      </div>
+      <div class="hero-kpi">
+        <div class="kpi-val" id="kpi4">U$0bi</div>
+        <div class="kpi-label">Visão 5 anos</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll-hint">
+    <div class="scroll-mouse"></div>
+    <div class="scroll-text">scroll para explorar</div>
+  </div>
+</div>
+
+<!-- MERCADO -->
+<section class="section" id="mercado">
+  <div class="sec-label">A oportunidade</div>
+  <h2 class="sec-title">O mercado é<br><em>real e urgente.</em></h2>
+  <p class="sec-sub">O Brasil é um dos maiores mercados inexplorados de automação residencial do mundo. 89% ainda não foi tocado.</p>
+
+  <div class="market-grid">
+    <div class="chart-card">
+      <div class="chart-card-title">Crescimento do mercado brasileiro</div>
+      <div class="chart-card-sub">R$ bilhões · 2020–2033 · CAGR 10,7%</div>
+      <div class="chart-wrapper">
+        <canvas id="chartMercado"></canvas>
+      </div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-card-title">Penetração: Brasil vs. América do Norte</div>
+      <div class="chart-card-sub">% de lares automatizados · 2024</div>
+      <div class="chart-wrapper">
+        <canvas id="chartPenetracao"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="stat-trio">
+    <div class="stat-box">
+      <div class="stat-val">R$20k+</div>
+      <div class="stat-label">Ticket médio de projeto — até R$100k no alto padrão</div>
+      <div class="stat-source">ACATAR Automação, 2025</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-val">7,91%</div>
+      <div class="stat-label">Valorização do imóvel com automação completa</div>
+      <div class="stat-source">IBAPE/USP, 2024</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-val">29M</div>
+      <div class="stat-label">Dispositivos Alexa conectados no Brasil em 2025</div>
+      <div class="stat-source">Amazon Brasil, 2025</div>
+    </div>
+  </div>
+</section>
+
+<div class="full-divider"></div>
+
+<!-- PROGRESSO -->
+<section class="section" id="progresso">
+  <div class="sec-label">Status do projeto</div>
+  <h2 class="sec-title">O que já foi<br><em>construído.</em></h2>
+  <p class="sec-sub">11 steps mapeados, 9 documentos gerados, primeiros entregáveis aprovados.</p>
+
+  <div class="prog-header-grid">
+    <div class="prog-header-card">
+      <div class="prog-big-val" style="color:var(--green)">2</div>
+      <div class="prog-big-label">Steps concluídos</div>
+      <div class="mini-bar"><div class="mini-fill" style="width:0%;background:var(--green)" data-w="18%"></div></div>
+    </div>
+    <div class="prog-header-card">
+      <div class="prog-big-val" style="color:var(--blue)">2</div>
+      <div class="prog-big-label">Em andamento</div>
+      <div class="mini-bar"><div class="mini-fill" style="width:0%;background:var(--blue)" data-w="18%"></div></div>
+    </div>
+    <div class="prog-header-card">
+      <div class="prog-big-val" style="color:var(--orange)">3</div>
+      <div class="prog-big-label">Steps críticos</div>
+      <div class="mini-bar"><div class="mini-fill" style="width:0%;background:var(--orange)" data-w="27%"></div></div>
+    </div>
+    <div class="prog-header-card">
+      <div class="prog-big-val" style="color:var(--text)">9</div>
+      <div class="prog-big-label">Docs gerados</div>
+      <div class="mini-bar"><div class="mini-fill" style="width:0%;background:var(--text-2)" data-w="75%"></div></div>
+    </div>
+  </div>
+
+  <div class="chart-full" style="margin-bottom:40px">
+    <div class="chart-full-title">Progresso por step</div>
+    <div class="chart-full-sub">% de tarefas concluídas por etapa do programa</div>
+    <div class="chart-full-wrap">
+      <canvas id="chartProgress"></canvas>
+    </div>
+  </div>
+
+  <div class="timeline" id="timeline">
+    <!-- Steps gerados por JS -->
+  </div>
+</section>
+
+<div class="full-divider"></div>
+
+<!-- METAS -->
+<section class="section" id="metas">
+  <div class="sec-label">Projeções</div>
+  <h2 class="sec-title">Metas e<br><em>visão de futuro.</em></h2>
+  <p class="sec-sub">Onde o SIP chega em 6, 12 e 24 meses — e o caminho para o U$1 bilhão.</p>
+
+  <div class="metas-grid">
+    <div class="meta-card">
+      <div class="meta-title">Funil de integradores — Fase 1</div>
+      <div class="meta-sub">Curitiba + São Paulo · Meta de captação</div>
+      <div class="funil-row">
+        <div class="funil-label">Leads captados</div>
+        <div class="funil-bar-wrap">
+          <div class="funil-bar" style="width:0%;background:linear-gradient(to right,var(--blue),var(--blue-dark))" data-w="100%">200 leads</div>
+        </div>
+        <div class="funil-val">200</div>
+      </div>
+      <div class="funil-row">
+        <div class="funil-label">Aplicações recebidas</div>
+        <div class="funil-bar-wrap">
+          <div class="funil-bar" style="width:0%;background:linear-gradient(to right,var(--purple),var(--blue))" data-w="60%">120 apps</div>
+        </div>
+        <div class="funil-val">120</div>
+      </div>
+      <div class="funil-row">
+        <div class="funil-label">Aprovados na triagem</div>
+        <div class="funil-bar-wrap">
+          <div class="funil-bar" style="width:0%;background:linear-gradient(to right,var(--green),var(--blue))" data-w="35%">70 selecionados</div>
+        </div>
+        <div class="funil-val">70</div>
+      </div>
+      <div class="funil-row">
+        <div class="funil-label">Integradores ativos</div>
+        <div class="funil-bar-wrap">
+          <div class="funil-bar" style="width:0%;background:var(--green)" data-w="20%">40 ativos</div>
+        </div>
+        <div class="funil-val">40</div>
+      </div>
+    </div>
+
+    <div class="meta-card">
+      <div class="meta-title">Projeção de faturamento SIP</div>
+      <div class="meta-sub">Volume de vendas via integradores parceiros</div>
+      <div class="projecao-row">
+        <div>
+          <div class="proj-periodo">6 meses pós-lançamento</div>
+          <div class="proj-meta">~40 integradores · 15 projetos/ano cada</div>
+        </div>
+        <div>
+          <div class="proj-val">R$18M</div>
+        </div>
+      </div>
+      <div class="projecao-row">
+        <div>
+          <div class="proj-periodo">12 meses · Fase 1 completa</div>
+          <div class="proj-meta">Curitiba + SP + expansão inicial</div>
+        </div>
+        <div>
+          <div class="proj-val">R$54M</div>
+        </div>
+      </div>
+      <div class="projecao-row">
+        <div>
+          <div class="proj-periodo">24 meses · Fase 2</div>
+          <div class="proj-meta">5 capitais · 150+ integradores</div>
+        </div>
+        <div>
+          <div class="proj-val">R$200M</div>
+        </div>
+      </div>
+      <div class="projecao-row">
+        <div>
+          <div class="proj-periodo">5 anos · Visão SmartLy</div>
+          <div class="proj-meta">Presença nacional + internacional</div>
+        </div>
+        <div>
+          <div class="proj-val" style="color:var(--purple)">U$1bi</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="chart-full">
+    <div class="chart-full-title">Crescimento projetado — Integradores ativos vs. Faturamento</div>
+    <div class="chart-full-sub">Projeção 2025–2030 · Baseada em ticket médio de R$30k/projeto · 15 projetos/ano/integrador</div>
+    <div class="chart-full-wrap">
+      <canvas id="chartMetas"></canvas>
+    </div>
+  </div>
+</section>
+
+<div class="full-divider"></div>
+
+<!-- COMENTARIOS -->
+<section class="section" id="comentarios">
+  <div class="sec-label">Feedback da coordenação</div>
+  <h2 class="sec-title">Deixe seu<br><em>comentário.</em></h2>
+  <p class="sec-sub">Observações, aprovações e sugestões sobre o projeto SIP — registradas em tempo real.</p>
+
+  <div class="comments-wrap">
+    <div class="comment-form-title">Novo comentário</div>
+    <div class="form-row">
+      <input class="fi" id="cn" type="text" placeholder="Seu nome" />
+      <input class="fi" id="cr" type="text" placeholder="Cargo / área" />
+    </div>
+    <select class="fs" id="cs">
+      <option value="Geral">Geral — sobre o projeto</option>
+      <option value="Step 0">Step 0 — Head & Referências</option>
+      <option value="Step 1">Step 1 — Portfólio</option>
+      <option value="Step 2">Step 2 — Processo Seletivo</option>
+      <option value="Step 3">Step 3 — Os 3 Tiers</option>
+      <option value="Step 4">Step 4 — Metas e Métricas</option>
+      <option value="Step 5">Step 5 — Jornada de Inscrição</option>
+      <option value="Step 6">Step 6 — Estratégia de Lançamento</option>
+      <option value="Step 7">Step 7 — Kit de Materiais</option>
+      <option value="Step 8">Step 8 — Cultura SmartLy</option>
+      <option value="Step 9">Step 9 — Curso de Homologação</option>
+      <option value="Step 10">Step 10 — Mensalidade</option>
+      <option value="Step 11">Step 11 — Política de Canal</option>
+    </select>
+    <textarea class="ft" id="ct" placeholder="Sua observação, aprovação ou sugestão..."></textarea>
+    <button class="btn-send" onclick="addComment()">Enviar comentário</button>
+
+    <div class="comments-div"></div>
+
+    <div class="comment-list" id="cl">
+      <div class="c-item">
+        <div class="c-avatar">V</div>
+        <div class="c-body">
+          <div class="c-header">
+            <span class="c-name">Vitória Ciruelos · Head de Novos Negócios</span>
+            <span class="c-step">Geral</span>
+            <span class="c-time">13/05/2026</span>
+          </div>
+          <div class="c-text">Projeto SIP iniciado. 11 steps mapeados, primeiros entregáveis concluídos. Aguardando feedback da coordenação para avançar nas definições críticas — especialmente Steps 8, 10 e 11.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="f-logo">SMARTLY / SIP</div>
+  <div class="f-text">Confidencial · Maio 2026</div>
+  <div class="f-text">Vitória Ciruelos · SmartLy Brasil</div>
+</footer>
+
+<script>
+// ─── COUNTER ANIMATION ───────────────────────────────
+function animateCounter(el, target, suffix='', prefix='', duration=1500) {
+  let start = 0;
+  const step = target / (duration / 16);
+  const timer = setInterval(() => {
+    start += step;
+    if (start >= target) { start = target; clearInterval(timer); }
+    el.textContent = prefix + (Number.isInteger(target) ? Math.floor(start) : start.toFixed(1)) + suffix;
+  }, 16);
+}
+
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    animateCounter(document.getElementById('kpi1'), 14, 'bi', 'R$');
+    animateCounter(document.getElementById('kpi2'), 89, '%');
+    animateCounter(document.getElementById('kpi3'), 11);
+    document.getElementById('kpi4').textContent = 'U$1bi';
+  }, 600);
+});
+
+// ─── CHART CONFIG ─────────────────────────────────────
+const chartDefaults = {
+  responsive: true,
+  maintainAspectRatio: false,
+  plugins: {
+    legend: { display: false },
+    tooltip: {
+      backgroundColor: '#1a1a18',
+      borderColor: 'rgba(91,177,200,.2)',
+      borderWidth: 1,
+      titleColor: '#f0efed',
+      bodyColor: '#888682',
+      padding: 12,
+      cornerRadius: 8,
+    }
+  }
+};
+
+// Chart 1 — Mercado BR
+new Chart(document.getElementById('chartMercado'), {
+  type: 'bar',
+  data: {
+    labels: ['2020','2021','2022','2023','2024','2025','2026','2027','2028','2029','2030','2033'],
+    datasets: [{
+      data: [5.7, 6.3, 7.0, 7.8, 14, 15.5, 17.1, 18.9, 20.9, 23.1, 25.5, 34.9],
+      backgroundColor: (ctx) => {
+        const i = ctx.dataIndex;
+        return i <= 4 ? 'rgba(91,177,200,.5)' : i === 4 ? '#5bb1c8' : 'rgba(91,177,200,.2)';
+      },
+      borderColor: (ctx) => ctx.dataIndex <= 4 ? '#5bb1c8' : 'rgba(91,177,200,.3)',
+      borderWidth: 1,
+      borderRadius: 4,
+    }]
+  },
+  options: {
+    ...chartDefaults,
+    scales: {
+      x: { grid: { color: 'rgba(255,255,255,.04)' }, ticks: { color: '#444240', font: { size: 10 } } },
+      y: { grid: { color: 'rgba(255,255,255,.04)' }, ticks: { color: '#444240', font: { size: 10 }, callback: v => 'R$'+v+'bi' } }
+    }
+  }
+});
+
+// Chart 2 — Penetração
+new Chart(document.getElementById('chartPenetracao'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Brasil automatizado', 'Brasil inexplorado', 'Am. Norte automatizado', 'Am. Norte inexplorado'],
+    datasets: [{
+      data: [11, 89, 43.5, 56.5],
+      backgroundColor: ['#5bb1c8', 'rgba(91,177,200,.1)', '#3dba82', 'rgba(61,186,130,.1)'],
+      borderColor: ['#5bb1c8', 'rgba(91,177,200,.2)', '#3dba82', 'rgba(61,186,130,.2)'],
+      borderWidth: 1,
+    }]
+  },
+  options: {
+    ...chartDefaults,
+    cutout: '65%',
+    plugins: {
+      ...chartDefaults.plugins,
+      legend: {
+        display: true,
+        position: 'bottom',
+        labels: { color: '#888682', font: { size: 11 }, padding: 16, boxWidth: 12, borderRadius: 4 }
+      }
+    }
+  }
+});
+
+// Chart 3 — Progresso por step
+new Chart(document.getElementById('chartProgress'), {
+  type: 'bar',
+  data: {
+    labels: ['S0','S1','S2','S3','S4','S5','S6','S7','S8','S9','S10','S11'],
+    datasets: [{
+      label: 'Concluído (%)',
+      data: [100, 43, 78, 0, 0, 0, 0, 0, 100, 0, 0, 0],
+      backgroundColor: (ctx) => {
+        const v = ctx.raw;
+        if (v === 100) return '#3dba82';
+        if (v > 0) return '#5bb1c8';
+        return 'rgba(255,255,255,.05)';
+      },
+      borderColor: 'transparent',
+      borderRadius: 6,
+    }]
+  },
+  options: {
+    ...chartDefaults,
+    indexAxis: 'y',
+    scales: {
+      x: {
+        max: 100,
+        grid: { color: 'rgba(255,255,255,.04)' },
+        ticks: { color: '#444240', font: { size: 11 }, callback: v => v + '%' }
+      },
+      y: { grid: { display: false }, ticks: { color: '#888682', font: { size: 12 } } }
+    },
+    plugins: { ...chartDefaults.plugins, legend: { display: false } }
+  }
+});
+
+// Chart 4 — Metas
+new Chart(document.getElementById('chartMetas'), {
+  type: 'line',
+  data: {
+    labels: ['Dez 2025','Jun 2026','Dez 2026','Jun 2027','Dez 2027','2028','2029','2030'],
+    datasets: [
+      {
+        label: 'Integradores ativos',
+        data: [0, 40, 80, 120, 180, 280, 420, 600],
+        borderColor: '#5bb1c8',
+        backgroundColor: 'rgba(91,177,200,.08)',
+        fill: true,
+        tension: 0.4,
+        pointBackgroundColor: '#5bb1c8',
+        pointRadius: 4,
+        yAxisID: 'y1',
+      },
+      {
+        label: 'Faturamento (R$ M)',
+        data: [0, 18, 54, 108, 180, 336, 630, 1080],
+        borderColor: '#8b5cf6',
+        backgroundColor: 'rgba(139,92,246,.06)',
+        fill: true,
+        tension: 0.4,
+        pointBackgroundColor: '#8b5cf6',
+        pointRadius: 4,
+        yAxisID: 'y2',
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    interaction: { mode: 'index', intersect: false },
+    plugins: {
+      legend: {
+        display: true,
+        position: 'top',
+        labels: { color: '#888682', font: { size: 11 }, padding: 20, boxWidth: 12, borderRadius: 4 }
+      },
+      tooltip: chartDefaults.plugins.tooltip
+    },
+    scales: {
+      x: { grid: { color: 'rgba(255,255,255,.04)' }, ticks: { color: '#444240', font: { size: 11 } } },
+      y1: {
+        position: 'left',
+        grid: { color: 'rgba(255,255,255,.04)' },
+        ticks: { color: '#5bb1c8', font: { size: 11 }, callback: v => v + ' int.' }
+      },
+      y2: {
+        position: 'right',
+        grid: { display: false },
+        ticks: { color: '#8b5cf6', font: { size: 11 }, callback: v => 'R$'+v+'M' }
+      }
+    }
+  }
+});
+
+// ─── TIMELINE ────────────────────────────────────────
+const steps = [
+  { n:0, name:'Head & Referências', desc:'Nome, posicionamento, narrativa, âncoras, tom', status:'done', tasks:'8/8' },
+  { n:1, name:'Portfólio de Produtos', desc:'4 dispositivos documentados — expandindo portfólio', status:'active', tasks:'3/7' },
+  { n:2, name:'Processo Seletivo', desc:'Duas trilhas: Integrador + Representante Comercial', status:'active', tasks:'7/9' },
+  { n:3, name:'Os 3 Tiers', desc:'Associado, Certificado, Premier + Tier Comercial', status:'pending', tasks:'0/6' },
+  { n:4, name:'Metas e Métricas', desc:'KPIs de tudo — sem métricas não há gestão', status:'critical', tasks:'0/6' },
+  { n:5, name:'Jornada de Inscrição e UX do Portal', desc:'6 etapas do cadastro à progressão automática', status:'pending', tasks:'0/5' },
+  { n:6, name:'Estratégia de Lançamento', desc:'Lançamento online no formato de curso — "Como dobrar seu faturamento"', status:'pending', tasks:'0/7' },
+  { n:7, name:'Kit de Materiais de Venda', desc:'Catálogo, argumentário, comparativo, renders', status:'pending', tasks:'0/5' },
+  { n:8, name:'Cultura SmartLy', desc:'Valores, missão, visão, papel do integrador, código de conduta', status:'done', tasks:'6/6' },
+  { n:9, name:'Curso de Homologação', desc:'Módulo técnico + comercial — 3 dias + online + imersões', status:'pending', tasks:'0/7' },
+  { n:10, name:'Mensalidade — Integradores e Clientes', desc:'Modelo de recorrência — o que cada perfil paga e recebe', status:'critical', tasks:'0/6' },
+  { n:11, name:'Política de Canal e Comissionamento', desc:'A espinha dorsal financeira do programa', status:'critical', tasks:'0/8' },
+];
+
+const statusMap = {
+  done: { dot:'tl-done', badge:'b-done', label:'✓ Concluído' },
+  active: { dot:'tl-active', badge:'b-active', label:'Em andamento' },
+  pending: { dot:'tl-pending', badge:'b-pending', label:'Pendente' },
+  critical: { dot:'tl-critical', badge:'b-critical', label:'🔴 Crítico' },
+};
+
+const tl = document.getElementById('timeline');
+steps.forEach((s, i) => {
+  const sm = statusMap[s.status];
+  const item = document.createElement('div');
+  item.className = 'tl-item';
+  item.style.transitionDelay = (i * 60) + 'ms';
+  item.innerHTML = `
+    <div class="tl-dot ${sm.dot}">${s.n}</div>
+    <div class="tl-card">
+      <div class="tl-info">
+        <div class="tl-name">${s.name}</div>
+        <div class="tl-desc">${s.desc}</div>
+      </div>
+      <div class="tl-right">
+        <span class="badge ${sm.badge}">${sm.label}</span>
+        <span class="tl-count">${s.tasks}</span>
+      </div>
+    </div>
+  `;
+  tl.appendChild(item);
+});
+
+// ─── SCROLL ANIMATIONS ───────────────────────────────
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    const el = entry.target;
+    // Timeline items
+    if (el.classList.contains('tl-item')) { el.classList.add('visible'); return; }
+    // Progress bars
+    if (el.classList.contains('mini-fill')) { el.style.width = el.getAttribute('data-w'); return; }
+    // Funil bars
+    if (el.classList.contains('funil-bar')) { el.style.width = el.getAttribute('data-w'); return; }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.tl-item, .mini-fill, .funil-bar').forEach(el => io.observe(el));
+
+// ─── COMMENTS ────────────────────────────────────────
+function addComment() {
+  const name = document.getElementById('cn').value.trim();
+  const role = document.getElementById('cr').value.trim();
+  const step = document.getElementById('cs').value;
+  const text = document.getElementById('ct').value.trim();
+  if (!name || !text) { alert('Por favor, preencha seu nome e o comentário.'); return; }
+
+  const initials = name.split(' ').map(n=>n[0]).join('').substring(0,2).toUpperCase();
+  const date = new Date().toLocaleDateString('pt-BR');
+
+  const item = document.createElement('div');
+  item.className = 'c-item';
+  item.innerHTML = `
+    <div class="c-avatar">${initials}</div>
+    <div class="c-body">
+      <div class="c-header">
+        <span class="c-name">${name}${role ? ' · '+role : ''}</span>
+        <span class="c-step">${step}</span>
+        <span class="c-time">${date}</span>
+      </div>
+      <div class="c-text">${text}</div>
+    </div>
+  `;
+  document.getElementById('cl').insertBefore(item, document.getElementById('cl').firstChild);
+  document.getElementById('cn').value = '';
+  document.getElementById('cr').value = '';
+  document.getElementById('ct').value = '';
+  document.getElementById('cs').value = 'Geral';
+}
+</script>
+</body>
+</html>
