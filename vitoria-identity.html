@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vitória Ciruelos — Identidade Visual</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold:          #C8A84B;
+      --gold-dark:     #9A7B2A;
+      --gold-light:    rgba(200, 168, 75, 0.12);
+      --gold-border:   rgba(200, 168, 75, 0.22);
+      --violet:        #8B68F0;
+      --violet-light:  rgba(139, 104, 240, 0.10);
+      --violet-border: rgba(139, 104, 240, 0.22);
+      --bg:            #09090B;
+      --bg-card:       #111115;
+      --bg-card2:      #18181E;
+      --border:        rgba(255, 255, 255, 0.06);
+      --text:          #F4F0EC;
+      --text-2:        #9C9490;
+      --text-3:        #4A4540;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── Intro ─────────────────────────────── */
+    #intro {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      transition: opacity 0.9s ease, visibility 0.9s ease;
+    }
+    #intro.hidden { opacity: 0; visibility: hidden; }
+
+    .intro-monogram {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 6rem;
+      color: var(--gold);
+      letter-spacing: -0.04em;
+      line-height: 1;
+      animation: introReveal 1.4s cubic-bezier(.16,1,.3,1) both;
+    }
+    .intro-line {
+      width: 0;
+      height: 1px;
+      background: var(--gold-border);
+      animation: introLine 1.4s cubic-bezier(.16,1,.3,1) 0.3s both;
+    }
+    .intro-name {
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--text-2);
+      opacity: 0;
+      animation: introFade 0.6s ease 0.8s both;
+    }
+
+    @keyframes introReveal {
+      from { opacity: 0; transform: translateY(20px) scale(0.95); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes introLine {
+      from { width: 0; }
+      to   { width: 120px; }
+    }
+    @keyframes introFade {
+      to { opacity: 1; }
+    }
+
+    /* ── Nav ────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 1.25rem 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.4s, border-color 0.4s, backdrop-filter 0.4s;
+      border-bottom: 1px solid transparent;
+    }
+    nav.scrolled {
+      background: rgba(9,9,11,0.88);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-color: var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 0.9rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+    .nav-logo span { color: var(--gold); }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-2);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    /* ── Hero ───────────────────────────────── */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 2.5rem 5.5rem;
+      overflow: hidden;
+    }
+
+    .hero-bg-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(200,168,75,.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(200,168,75,.045) 1px, transparent 1px);
+      background-size: 60px 60px;
+      animation: gridScroll 24s linear infinite;
+    }
+    @keyframes gridScroll {
+      from { background-position: 0 0; }
+      to   { background-position: 0 60px; }
+    }
+
+    .hero-glow-a {
+      position: absolute;
+      top: 20%; right: 5%;
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(200,168,75,.13) 0%, transparent 65%);
+      animation: breathe 5s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+    .hero-glow-b {
+      position: absolute;
+      bottom: 15%; left: 0%;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(139,104,240,.08) 0%, transparent 65%);
+      animation: breathe 6s ease-in-out infinite alternate-reverse;
+      pointer-events: none;
+    }
+    @keyframes breathe {
+      from { opacity: .7; transform: scale(1); }
+      to   { opacity: 1;  transform: scale(1.08); }
+    }
+
+    .hero-content { position: relative; z-index: 1; max-width: 1200px; }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.75rem;
+      animation: fadeUp .8s ease .1s both;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      width: 22px; height: 1px;
+      background: var(--gold);
+    }
+
+    .hero-name {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(3.5rem, 11vw, 9.5rem);
+      line-height: .9;
+      letter-spacing: -0.025em;
+      color: var(--text);
+      margin-bottom: .15em;
+      animation: fadeUp .8s ease .2s both;
+    }
+    .hero-name .gold { color: var(--gold); display: block; }
+
+    .hero-role {
+      font-size: clamp(.95rem, 1.8vw, 1.3rem);
+      color: var(--text-2);
+      font-weight: 300;
+      letter-spacing: .02em;
+      margin-bottom: 3.5rem;
+      animation: fadeUp .8s ease .3s both;
+    }
+
+    .hero-kpis {
+      display: flex;
+      gap: 3rem;
+      animation: fadeUp .8s ease .5s both;
+    }
+    .kpi-divider { width: 1px; background: var(--border); }
+    .kpi { display: flex; flex-direction: column; gap: .3rem; }
+    .kpi .val {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1.9rem;
+      line-height: 1;
+      color: var(--text);
+    }
+    .kpi .val em { color: var(--gold); font-style: normal; }
+    .kpi .lbl {
+      font-size: .6rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: .13em;
+      color: var(--text-2);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Manifesto ──────────────────────────── */
+    #manifesto {
+      background: var(--bg-card);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 8rem 2.5rem;
+    }
+    .manifesto-wrap { max-width: 1200px; margin: 0 auto; }
+
+    .manifesto-quote {
+      font-size: clamp(1.6rem, 3.5vw, 3.2rem);
+      font-weight: 300;
+      line-height: 1.32;
+      letter-spacing: -.015em;
+      color: var(--text);
+    }
+    .manifesto-quote em {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .manifesto-attr {
+      margin-top: 2.5rem;
+      display: flex;
+      align-items: center;
+      gap: .85rem;
+    }
+    .manifesto-attr .bar {
+      width: 28px; height: 1px;
+      background: var(--gold);
+    }
+    .manifesto-attr span {
+      font-size: .65rem;
+      font-weight: 500;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* ── Shared section wrapper ─────────────── */
+    .section-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 7rem 2.5rem;
+    }
+    .full-bleed {
+      padding: 7rem 2.5rem;
+    }
+    .full-bleed .section-wrap {
+      padding: 0;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      font-size: .62rem;
+      font-weight: 500;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: .85rem;
+    }
+    .eyebrow::before {
+      content: '';
+      width: 16px; height: 1px;
+      background: var(--gold);
+    }
+
+    .sec-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2rem, 4.5vw, 3.75rem);
+      line-height: 1.02;
+      letter-spacing: -.025em;
+      margin-bottom: .8rem;
+    }
+
+    .sec-desc {
+      font-size: .95rem;
+      color: var(--text-2);
+      font-weight: 300;
+      max-width: 580px;
+      line-height: 1.75;
+      margin-bottom: 0;
+    }
+
+    /* ── Monogram / Logo ────────────────────── */
+    .monogram-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 4rem;
+      padding: 5rem 2rem;
+      border: 1px solid var(--gold-border);
+      border-radius: 20px;
+      background: var(--bg-card);
+      overflow: hidden;
+    }
+    .monogram-stage::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 50%, var(--gold-light) 0%, transparent 65%);
+    }
+    .monogram-ring-outer,
+    .monogram-ring-inner {
+      position: absolute;
+      border: 1px solid var(--gold-border);
+      border-radius: 50%;
+    }
+    .monogram-ring-outer { width: 260px; height: 260px; }
+    .monogram-ring-inner { width: 190px; height: 190px; }
+
+    .monogram-text {
+      position: relative;
+      z-index: 1;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 7rem;
+      color: var(--gold);
+      letter-spacing: -.06em;
+      line-height: 1;
+      text-shadow: 0 0 80px rgba(200,168,75,.35);
+    }
+
+    .monogram-caption {
+      position: absolute;
+      bottom: 1.5rem;
+      right: 2rem;
+      font-size: .6rem;
+      font-weight: 500;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--text-3);
+    }
+
+    /* ── Identity grid ──────────────────────── */
+    .identity-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      margin-top: 4.5rem;
+    }
+
+    .sub-title {
+      font-size: .6rem;
+      font-weight: 500;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--text-2);
+      margin-bottom: 1.75rem;
+    }
+
+    /* Color swatches */
+    .swatches { display: flex; flex-direction: column; gap: 1.1rem; }
+    .swatch { display: flex; align-items: center; gap: 1.25rem; }
+    .sw-block {
+      width: 50px; height: 50px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,.07);
+      flex-shrink: 0;
+    }
+    .sw-info { display: flex; flex-direction: column; gap: .15rem; }
+    .sw-name {
+      font-family: 'Syne', sans-serif;
+      font-weight: 600;
+      font-size: .9rem;
+      color: var(--text);
+    }
+    .sw-hex {
+      font-size: .68rem;
+      color: var(--text-2);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: .04em;
+    }
+    .sw-role {
+      font-size: .6rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      color: var(--text-3);
+    }
+
+    /* Typography specimens */
+    .specimens { display: flex; flex-direction: column; gap: 1rem; }
+    .specimen {
+      padding: 1.5rem;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg-card2);
+      transition: border-color .25s;
+    }
+    .specimen:hover { border-color: var(--gold-border); }
+    .specimen-label {
+      font-size: .58rem;
+      font-weight: 500;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--text-3);
+      margin-bottom: .65rem;
+    }
+
+    /* Design tokens row */
+    .tokens-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-top: 4.5rem;
+    }
+    .token-card {
+      padding: 1.5rem;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--bg-card);
+    }
+    .token-preview {
+      height: 48px;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+    }
+    .token-name {
+      font-family: 'Syne', sans-serif;
+      font-weight: 600;
+      font-size: .8rem;
+      color: var(--text);
+      margin-bottom: .2rem;
+    }
+    .token-desc {
+      font-size: .65rem;
+      color: var(--text-2);
+      line-height: 1.5;
+    }
+
+    /* ── Metrics ────────────────────────────── */
+    #impacto {
+      background: var(--bg-card);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+      margin-top: 4rem;
+    }
+    .metric-card {
+      padding: 2rem 1.75rem;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: var(--bg-card2);
+      position: relative;
+      overflow: hidden;
+      transition: border-color .3s, transform .3s;
+    }
+    .metric-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      opacity: 0;
+      transition: opacity .3s;
+    }
+    .metric-card:hover { border-color: var(--gold-border); transform: translateY(-4px); }
+    .metric-card:hover::before { opacity: 1; }
+
+    .metric-val {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 2.6rem;
+      line-height: 1;
+      color: var(--text);
+      margin-bottom: .6rem;
+    }
+    .metric-val .accent { color: var(--gold); }
+    .metric-lbl {
+      font-size: .8rem;
+      color: var(--text-2);
+      font-weight: 300;
+      line-height: 1.55;
+    }
+    .metric-sub {
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      font-size: .6rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      color: var(--text-3);
+    }
+
+    /* ── Expertise ──────────────────────────── */
+    .expertise-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      margin-top: 4rem;
+    }
+    .exp-card {
+      padding: 2rem;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: var(--bg-card);
+      transition: border-color .3s;
+    }
+    .exp-card:hover { border-color: var(--gold-border); }
+
+    .exp-num {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 2.8rem;
+      line-height: 1;
+      color: var(--gold-border);
+      margin-bottom: 1.25rem;
+    }
+    .exp-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text);
+      margin-bottom: .6rem;
+    }
+    .exp-desc {
+      font-size: .82rem;
+      color: var(--text-2);
+      font-weight: 300;
+      line-height: 1.7;
+    }
+    .exp-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .4rem;
+      margin-top: 1.25rem;
+    }
+    .tag {
+      padding: .2rem .65rem;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      font-size: .58rem;
+      font-weight: 500;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--text-2);
+    }
+    .tag.g {
+      border-color: var(--gold-border);
+      color: var(--gold);
+      background: var(--gold-light);
+    }
+    .tag.v {
+      border-color: var(--violet-border);
+      color: var(--violet);
+      background: var(--violet-light);
+    }
+
+    /* ── Visão ──────────────────────────────── */
+    #visao {
+      background: var(--bg-card);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .visao-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7rem;
+      align-items: center;
+    }
+    .visao-statement {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: clamp(1.5rem, 3vw, 2.6rem);
+      line-height: 1.2;
+      letter-spacing: -.018em;
+    }
+    .visao-statement .a { color: var(--gold); }
+    .visao-statement .b { color: var(--violet); }
+
+    .pillars { display: flex; flex-direction: column; gap: 1.75rem; }
+    .pillar { display: flex; gap: 1.1rem; align-items: flex-start; }
+    .pillar-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+      margin-top: .55rem;
+    }
+    .pillar-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 600;
+      font-size: .92rem;
+      color: var(--text);
+      margin-bottom: .25rem;
+    }
+    .pillar-text {
+      font-size: .82rem;
+      color: var(--text-2);
+      font-weight: 300;
+      line-height: 1.65;
+    }
+
+    /* ── Progress bar decorative ────────────── */
+    .progress-showcase {
+      margin-top: 4.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .prog-row {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+    .prog-label {
+      font-size: .65rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--text-2);
+      width: 140px;
+      flex-shrink: 0;
+    }
+    .prog-track {
+      flex: 1;
+      height: 4px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .prog-fill {
+      height: 100%;
+      border-radius: 999px;
+      width: 0;
+      transition: width 1.4s cubic-bezier(.16,1,.3,1);
+    }
+    .prog-fill.gold { background: linear-gradient(90deg, var(--gold-dark), var(--gold)); }
+    .prog-fill.violet { background: linear-gradient(90deg, #6B48C8, var(--violet)); }
+    .prog-pct {
+      font-family: 'Syne', sans-serif;
+      font-weight: 600;
+      font-size: .75rem;
+      color: var(--text-2);
+      width: 36px;
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    /* ── Footer ─────────────────────────────── */
+    footer {
+      padding: 3rem 2.5rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .footer-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: .9rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+    .footer-logo span { color: var(--gold); }
+    .footer-right {
+      font-size: .65rem;
+      color: var(--text-3);
+      text-align: right;
+      line-height: 1.9;
+    }
+
+    /* ── Scroll reveal ──────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.on {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal.d1 { transition-delay: .1s; }
+    .reveal.d2 { transition-delay: .2s; }
+    .reveal.d3 { transition-delay: .3s; }
+    .reveal.d4 { transition-delay: .4s; }
+
+    /* ── Responsive ─────────────────────────── */
+    @media (max-width: 960px) {
+      .identity-cols { grid-template-columns: 1fr; gap: 3.5rem; }
+      .metrics-grid  { grid-template-columns: repeat(2, 1fr); }
+      .expertise-grid{ grid-template-columns: repeat(2, 1fr); }
+      .visao-cols    { grid-template-columns: 1fr; gap: 3.5rem; }
+      .tokens-row    { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      nav { padding: 1rem 1.25rem; }
+      .nav-links { display: none; }
+      #hero { padding: 0 1.25rem 4rem; }
+      .hero-kpis { flex-wrap: wrap; gap: 2rem; }
+      .kpi-divider { display: none; }
+      .section-wrap { padding: 5rem 1.25rem; }
+      .full-bleed { padding: 5rem 1.25rem; }
+      .metrics-grid { grid-template-columns: 1fr; }
+      .expertise-grid{ grid-template-columns: 1fr; }
+      .tokens-row { grid-template-columns: 1fr 1fr; }
+      footer { flex-direction: column; gap: 1.5rem; text-align: center; }
+      .footer-right { text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Intro ──────────────────────────────────── -->
+<div id="intro">
+  <div class="intro-monogram">VC</div>
+  <div class="intro-line"></div>
+  <div class="intro-name">Vitória Ciruelos</div>
+</div>
+
+<!-- ── Navigation ────────────────────────────── -->
+<nav id="nav">
+  <div class="nav-logo">VITÓRIA <span>CIRUELOS</span></div>
+  <ul class="nav-links">
+    <li><a href="#identidade">Identidade</a></li>
+    <li><a href="#impacto">Impacto</a></li>
+    <li><a href="#expertise">Expertise</a></li>
+    <li><a href="#visao">Visão</a></li>
+  </ul>
+</nav>
+
+<!-- ── Hero ──────────────────────────────────── -->
+<section id="hero">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-glow-a"></div>
+  <div class="hero-glow-b"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">Head of New Business &nbsp;·&nbsp; SmartLy Brasil</div>
+    <h1 class="hero-name">
+      VITÓRIA
+      <span class="gold">CIRUELOS</span>
+    </h1>
+    <p class="hero-role">Construindo o maior programa de integradores de<br>automação residencial do Brasil</p>
+
+    <div class="hero-kpis">
+      <div class="kpi">
+        <span class="val">R$<em>14</em>bi</span>
+        <span class="lbl">Mercado 2024</span>
+      </div>
+      <div class="kpi-divider"></div>
+      <div class="kpi">
+        <span class="val"><em>89</em>%</span>
+        <span class="lbl">Mercado inexplorado</span>
+      </div>
+      <div class="kpi-divider"></div>
+      <div class="kpi">
+        <span class="val"><em>11</em></span>
+        <span class="lbl">Etapas do programa</span>
+      </div>
+      <div class="kpi-divider"></div>
+      <div class="kpi">
+        <span class="val">U$<em>1</em>bi</span>
+        <span class="lbl">Visão 5 anos</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Manifesto ─────────────────────────────── -->
+<div id="manifesto">
+  <div class="manifesto-wrap reveal">
+    <p class="manifesto-quote">
+      O mercado não espera.<br>
+      A oportunidade é <em>agora</em>, e quem age primeiro<br>
+      define as <em>regras do jogo.</em>
+    </p>
+    <div class="manifesto-attr">
+      <span class="bar"></span>
+      <span>Vitória Ciruelos &nbsp;·&nbsp; Head of New Business</span>
+    </div>
+  </div>
+</div>
+
+<!-- ── Identidade Visual ──────────────────────── -->
+<div id="identidade">
+  <div class="section-wrap">
+    <div class="eyebrow reveal">Sistema Visual</div>
+    <h2 class="sec-title reveal d1">Identidade Visual</h2>
+    <p class="sec-desc reveal d2">Um sistema coerente de cores, tipografia e formas que comunica confiança, ambição e visão de futuro — pessoal e inconfundível.</p>
+
+    <!-- Monogram -->
+    <div class="monogram-stage reveal d3">
+      <div class="monogram-ring-outer"></div>
+      <div class="monogram-ring-inner"></div>
+      <div class="monogram-text">VC</div>
+      <div class="monogram-caption">Monograma Primário · Vitória Ciruelos</div>
+    </div>
+
+    <!-- Colors + Typography -->
+    <div class="identity-cols">
+
+      <!-- Palette -->
+      <div>
+        <p class="sub-title reveal">Paleta de Cores</p>
+        <div class="swatches">
+          <div class="swatch reveal">
+            <div class="sw-block" style="background:#C8A84B;"></div>
+            <div class="sw-info">
+              <span class="sw-name">Ouro</span>
+              <span class="sw-hex">#C8A84B</span>
+              <span class="sw-role">Cor Primária · Ambição &amp; Excelência</span>
+            </div>
+          </div>
+          <div class="swatch reveal d1">
+            <div class="sw-block" style="background:#8B68F0;"></div>
+            <div class="sw-info">
+              <span class="sw-name">Violeta</span>
+              <span class="sw-hex">#8B68F0</span>
+              <span class="sw-role">Cor de Destaque · Visão &amp; Inovação</span>
+            </div>
+          </div>
+          <div class="swatch reveal d2">
+            <div class="sw-block" style="background:#09090B; border:1px solid rgba(255,255,255,.15);"></div>
+            <div class="sw-info">
+              <span class="sw-name">Noite</span>
+              <span class="sw-hex">#09090B</span>
+              <span class="sw-role">Fundo Principal · Presença &amp; Profundidade</span>
+            </div>
+          </div>
+          <div class="swatch reveal d3">
+            <div class="sw-block" style="background:#F4F0EC;"></div>
+            <div class="sw-info">
+              <span class="sw-name">Creme</span>
+              <span class="sw-hex">#F4F0EC</span>
+              <span class="sw-role">Texto Principal · Clareza &amp; Leveza</span>
+            </div>
+          </div>
+          <div class="swatch reveal d4">
+            <div class="sw-block" style="background:#111115;"></div>
+            <div class="sw-info">
+              <span class="sw-name">Carvão</span>
+              <span class="sw-hex">#111115</span>
+              <span class="sw-role">Superfície Secundária · Estrutura</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Typography -->
+      <div>
+        <p class="sub-title reveal">Tipografia</p>
+        <div class="specimens">
+          <div class="specimen reveal">
+            <p class="specimen-label">Syne 800 — Display &amp; Títulos</p>
+            <p style="font-family:'Syne',sans-serif;font-weight:800;font-size:2.8rem;line-height:1;letter-spacing:-.025em;color:var(--text);">Aa Bb Cc</p>
+          </div>
+          <div class="specimen reveal d1">
+            <p class="specimen-label">Syne 600 — Subtítulos &amp; Destaques</p>
+            <p style="font-family:'Syne',sans-serif;font-weight:600;font-size:1.35rem;color:var(--text);letter-spacing:-.01em;">Automação Residencial</p>
+          </div>
+          <div class="specimen reveal d2">
+            <p class="specimen-label">DM Sans 400 — Corpo de Texto</p>
+            <p style="font-family:'DM Sans',sans-serif;font-weight:400;font-size:.95rem;color:var(--text-2);line-height:1.7;">Construindo conexões que transformam o mercado de automação residencial no Brasil com estratégia e dados.</p>
+          </div>
+          <div class="specimen reveal d3">
+            <p class="specimen-label">DM Sans 500 — Labels &amp; Dados</p>
+            <p style="font-family:'DM Sans',sans-serif;font-weight:500;font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--text-2);">HEAD OF NEW BUSINESS · SMARTLY BRASIL · 2026</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Design Tokens -->
+    <div class="tokens-row">
+      <div class="token-card reveal">
+        <div class="token-preview" style="background:linear-gradient(135deg,var(--gold-dark),var(--gold));"></div>
+        <div class="token-name">Gradiente Ouro</div>
+        <div class="token-desc">Usado em CTAs, bordas superiores e elementos de destaque primário.</div>
+      </div>
+      <div class="token-card reveal d1">
+        <div class="token-preview" style="background:linear-gradient(135deg,#4B3BC8,var(--violet));"></div>
+        <div class="token-name">Gradiente Violeta</div>
+        <div class="token-desc">Utilizado em elementos secundários e indicadores de visão estratégica.</div>
+      </div>
+      <div class="token-card reveal d2">
+        <div class="token-preview" style="background:var(--bg-card2);border:1px solid var(--gold-border);border-radius:8px;"></div>
+        <div class="token-name">Superfície Gold-Border</div>
+        <div class="token-desc">Cards e contêineres em estado ativo, hover ou selecionado.</div>
+      </div>
+      <div class="token-card reveal d3">
+        <div class="token-preview" style="background:rgba(200,168,75,0.04);border:1px solid var(--border);border-radius:8px;position:relative;overflow:hidden;">
+          <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(200,168,75,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(200,168,75,.06) 1px,transparent 1px);background-size:14px 14px;"></div>
+        </div>
+        <div class="token-name">Grid de Fundo</div>
+        <div class="token-desc">Textura estrutural presente em fundos de hero e seções de destaque.</div>
+      </div>
+    </div>
+
+    <!-- Progress bars showcase -->
+    <div class="progress-showcase">
+      <p class="sub-title reveal" style="margin-top: 1rem;">Indicadores de Progresso</p>
+      <div class="prog-row reveal">
+        <span class="prog-label">Portfólio de Produtos</span>
+        <div class="prog-track"><div class="prog-fill gold" data-width="43%"></div></div>
+        <span class="prog-pct">43%</span>
+      </div>
+      <div class="prog-row reveal d1">
+        <span class="prog-label">Processo Seletivo</span>
+        <div class="prog-track"><div class="prog-fill gold" data-width="78%"></div></div>
+        <span class="prog-pct">78%</span>
+      </div>
+      <div class="prog-row reveal d2">
+        <span class="prog-label">Cultura SmartLy</span>
+        <div class="prog-track"><div class="prog-fill violet" data-width="100%"></div></div>
+        <span class="prog-pct">100%</span>
+      </div>
+      <div class="prog-row reveal d3">
+        <span class="prog-label">Head &amp; Referências</span>
+        <div class="prog-track"><div class="prog-fill violet" data-width="100%"></div></div>
+        <span class="prog-pct">100%</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ── Impacto ────────────────────────────────── -->
+<div id="impacto">
+  <div class="full-bleed">
+    <div class="section-wrap">
+      <div class="eyebrow reveal">Resultados</div>
+      <h2 class="sec-title reveal d1">Impacto em Números</h2>
+      <p class="sec-desc reveal d2">Métricas que definem a trajetória do SIP — SmartLy Integration Program.</p>
+
+      <div class="metrics-grid">
+        <div class="metric-card reveal">
+          <div class="metric-val"><span class="accent">200</span></div>
+          <div class="metric-lbl">Leads mapeados no funil de integradores</div>
+          <div class="metric-sub">Topo do funil</div>
+        </div>
+        <div class="metric-card reveal d1">
+          <div class="metric-val">R$<span class="accent">18</span>M</div>
+          <div class="metric-lbl">Projeção de faturamento nos primeiros 6 meses</div>
+          <div class="metric-sub">Curto prazo</div>
+        </div>
+        <div class="metric-card reveal d2">
+          <div class="metric-val"><span class="accent">10.7</span>%</div>
+          <div class="metric-lbl">Taxa de crescimento anual do mercado (CAGR)</div>
+          <div class="metric-sub">Mercado 2020–2033</div>
+        </div>
+        <div class="metric-card reveal d3">
+          <div class="metric-val"><span class="accent">40</span></div>
+          <div class="metric-lbl">Integradores ativos projetados nos primeiros 6 meses</div>
+          <div class="metric-sub">Meta inicial</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── Expertise ──────────────────────────────── -->
+<div id="expertise">
+  <div class="section-wrap">
+    <div class="eyebrow reveal">Competências</div>
+    <h2 class="sec-title reveal d1">Áreas de Expertise</h2>
+    <p class="sec-desc reveal d2">Uma combinação única de visão estratégica, execução operacional e inteligência de mercado.</p>
+
+    <div class="expertise-grid">
+      <div class="exp-card reveal">
+        <div class="exp-num">01</div>
+        <div class="exp-title">Desenvolvimento de Negócios</div>
+        <p class="exp-desc">Identificação e captura de oportunidades em mercados inexplorados, com foco em crescimento sustentável e geração de valor para toda a cadeia.</p>
+        <div class="exp-tags">
+          <span class="tag g">New Business</span>
+          <span class="tag">Parcerias</span>
+          <span class="tag">Expansão</span>
+        </div>
+      </div>
+      <div class="exp-card reveal d1">
+        <div class="exp-num">02</div>
+        <div class="exp-title">Gestão de Programas</div>
+        <p class="exp-desc">Estruturação e liderança de programas complexos com múltiplas etapas, stakeholders interdependentes e métricas de sucesso claras.</p>
+        <div class="exp-tags">
+          <span class="tag g">SIP Program</span>
+          <span class="tag">Roadmap</span>
+          <span class="tag">OKRs</span>
+        </div>
+      </div>
+      <div class="exp-card reveal d2">
+        <div class="exp-num">03</div>
+        <div class="exp-title">Inteligência de Mercado</div>
+        <p class="exp-desc">Análise de dados para tomada de decisão, mapeamento competitivo e identificação de tendências no setor de automação residencial.</p>
+        <div class="exp-tags">
+          <span class="tag g">Data-Driven</span>
+          <span class="tag">Análise</span>
+          <span class="tag v">Estratégia</span>
+        </div>
+      </div>
+      <div class="exp-card reveal">
+        <div class="exp-num">04</div>
+        <div class="exp-title">Construção de Canais</div>
+        <p class="exp-desc">Desenvolvimento de redes de integradores, distribuidores e parceiros estratégicos que ampliam o alcance e a penetração da marca.</p>
+        <div class="exp-tags">
+          <span class="tag g">Canais</span>
+          <span class="tag">Integradores</span>
+          <span class="tag">Rede</span>
+        </div>
+      </div>
+      <div class="exp-card reveal d1">
+        <div class="exp-num">05</div>
+        <div class="exp-title">Liderança &amp; Cultura</div>
+        <p class="exp-desc">Construção de times de alta performance com foco em resultados, valores alinhados e uma cultura de inovação contínua.</p>
+        <div class="exp-tags">
+          <span class="tag g">Liderança</span>
+          <span class="tag">Cultura</span>
+          <span class="tag v">Times</span>
+        </div>
+      </div>
+      <div class="exp-card reveal d2">
+        <div class="exp-num">06</div>
+        <div class="exp-title">Automação Residencial</div>
+        <p class="exp-desc">Conhecimento profundo do ecossistema de smart home: tecnologias, players, regulações e oportunidades específicas do mercado brasileiro.</p>
+        <div class="exp-tags">
+          <span class="tag g">Smart Home</span>
+          <span class="tag">IoT</span>
+          <span class="tag v">Brasil</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── Visão ──────────────────────────────────── -->
+<div id="visao">
+  <div class="full-bleed">
+    <div class="section-wrap">
+      <div class="visao-cols">
+        <div class="reveal">
+          <div class="eyebrow">Missão &amp; Visão</div>
+          <h2 class="visao-statement">
+            Transformar o Brasil em <span class="a">referência global</span> em automação residencial através de <span class="b">parcerias estratégicas</span> e execução orientada por dados.
+          </h2>
+        </div>
+        <div class="pillars reveal d1">
+          <div class="pillar">
+            <div class="pillar-dot"></div>
+            <div>
+              <div class="pillar-title">Mercado com Propósito</div>
+              <p class="pillar-text">Conquistar os 89% do mercado inexplorado com responsabilidade, qualidade e foco genuíno no cliente final.</p>
+            </div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-dot"></div>
+            <div>
+              <div class="pillar-title">Crescimento Escalável</div>
+              <p class="pillar-text">De 40 integradores nos primeiros 6 meses a uma rede nacional de centenas de parceiros certificados e ativos.</p>
+            </div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-dot"></div>
+            <div>
+              <div class="pillar-title">Visão de Longo Prazo</div>
+              <p class="pillar-text">Construir um legado de U$1 bilhão em 5 anos, redefinindo o padrão do mercado de smart home no Brasil.</p>
+            </div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-dot"></div>
+            <div>
+              <div class="pillar-title">Execução com Dados</div>
+              <p class="pillar-text">Cada decisão fundamentada em métricas reais, feedback direto de integradores e inteligência de mercado atualizada.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── Footer ─────────────────────────────────── -->
+<footer>
+  <div class="footer-logo">VITÓRIA <span>CIRUELOS</span></div>
+  <div class="footer-right">
+    Head of New Business · SmartLy Brasil<br>
+    SIP — SmartLy Integration Program · 2026
+  </div>
+</footer>
+
+<script>
+  /* Intro */
+  window.addEventListener('load', () => {
+    setTimeout(() => document.getElementById('intro').classList.add('hidden'), 2000);
+  });
+
+  /* Nav scroll glass effect */
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', scrollY > 60);
+  }, { passive: true });
+
+  /* Intersection Observer — reveal + progress bars */
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('on');
+
+      /* Animate progress bars when they enter viewport */
+      e.target.querySelectorAll('.prog-fill[data-width]').forEach(bar => {
+        bar.style.width = bar.dataset.width;
+      });
+
+      io.unobserve(e.target);
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -50px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  /* Counter animation on metrics */
+  const metricIo = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.querySelectorAll('.metric-val .accent').forEach(el => {
+        const target = parseFloat(el.textContent.replace(/[^\d.]/g, ''));
+        const isFloat = el.textContent.includes('.');
+        const dur = 1600;
+        const start = performance.now();
+        const tick = (now) => {
+          const p = Math.min((now - start) / dur, 1);
+          const ease = 1 - Math.pow(1 - p, 4);
+          const val = target * ease;
+          el.textContent = isFloat ? val.toFixed(1) : Math.round(val).toString();
+          if (p < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      });
+      metricIo.unobserve(e.target);
+    });
+  }, { threshold: 0.3 });
+
+  document.querySelectorAll('.metric-card').forEach(c => metricIo.observe(c));
+</script>
+</body>
+</html>

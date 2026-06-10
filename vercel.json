@@ -1,5 +1,6 @@
 {
   "rewrites": [
-    { "source": "/", "destination": "/sip-executive-v2.html" }
+    { "source": "/",          "destination": "/sip-executive-v2.html" },
+    { "source": "/identidade", "destination": "/vitoria-identity.html" }
   ]
 }
